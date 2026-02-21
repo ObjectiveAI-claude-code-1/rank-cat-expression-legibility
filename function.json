@@ -1,0 +1,96 @@
+{
+  "type": "vector.function",
+  "output_length": {
+    "$starlark": "len(input)"
+  },
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "input_schema": {
+    "type": "array",
+    "description": "A collection of cat images to be ranked by the legibility of each cat's facial expression.",
+    "minItems": 2,
+    "items": {
+      "type": "image",
+      "description": "A photo of a cat whose facial expression will be evaluated for legibility."
+    }
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Show me a photo of a cat whose face is doing something dramatic and intense. I want to see a face where the features have really moved away from a calm resting state — eyes wide open with surprise or squeezed shut in contentment, ears flattened in annoyance or pricked sharply forward in curiosity, mouth open mid-meow, whiskers fanned out or pulled back. The more the facial features have departed from a neutral default, the better. I don't care what emotion the cat is expressing, just show me the face that is doing the most."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "developer",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are selecting cat photos for a captioning contest. The winning photo should be the one where any viewer could immediately describe what the cat appears to be feeling or thinking in a single sentence. The cat's facial features — eyes, ears, mouth, and whiskers — should all work together to tell one unified, unmistakable emotional story. A face where the features point in contradictory or ambiguous directions should not be selected."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Pick the cat photo where the expression tells the clearest, most coherent story. I want a face where every feature reinforces the same emotional state — not a face that is ambiguous or doing several unrelated things at once. Which cat's face could you caption without a moment of hesitation?"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I am building a reference guide to cat facial anatomy and I need a photo where the cat's face is clearly and fully visible. Show me the photo where I can best see all four key features: the eyes, the ears, the mouth, and the whiskers. The face should be oriented toward the camera and unobstructed — not turned away, not hidden in shadow, not buried under a blanket, not cropped at the edge of the frame, and not blurred by motion. Photographic polish does not matter. What matters is that every expressive feature of the face is plainly presented and easy to examine."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    }
+  ],
+  "description": "Ranks cat images by how clearly each cat's face communicates an emotional or mental state. Evaluates intensity of expression, coherence of narrative across facial features, and visibility of detail. Emotion-agnostic — what matters is not what the cat is feeling, but how readable the feeling is."
+}
